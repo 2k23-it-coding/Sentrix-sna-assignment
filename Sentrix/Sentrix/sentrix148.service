@@ -1,0 +1,24 @@
+[Unit]
+Description=Sentrix x Cyvera student console
+After=network.target mysql.service
+[Service]
+User=sentrix148
+Group=sentrix148
+WorkingDirectory=/opt/sentrix148
+EnvironmentFile=/etc/sentrix148.env
+ExecStart=/opt/sentrix148/env/bin/uvicorn server:api --host 127.0.0.1 --port 8026 --workers 1 --no-proxy-headers --limit-concurrency 12 --no-access-log
+MemoryHigh=105M
+MemoryMax=145M
+CPUQuota=25%
+TasksMax=28
+Nice=10
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target
